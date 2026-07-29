@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+includes:
+    common:
+        taskfile: ./taskfiles/common/base.yaml
+        flatten: true
+        vars:
+            GITHOOKS_DIR: githooks
+            GRIMOIRE_DIR: .

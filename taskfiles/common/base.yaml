@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+vars:
+    GRIMOIRE_DIR: '{{.GRIMOIRE_DIR | default ".grimoire"}}'
+    # dependents
+    CONFIG_DIR: '{{.GRIMOIRE_DIR}}/config'
+    GITHOOK_DIR: '{{.GRIMOIRE_DIR}}/githooks'
+tasks:
+    init:editorconfig:
+        desc: setup editorconfig
+        silent: true
+        preconditions:
+        # either default present or already present in repo
+        - sh: "[ -f {{.CONFIG_DIR}}/.editorconfig -o -f .editorconfig ]"
+          msg: default attributes config must be present
+        # successful if git attributes present at root
+        status:
+        - "[ -f .editorconfig ]"
+        cmds:
+        - cp {{.CONFIG_DIR}}/.editorconfig .editorconfig
+    init:
+        desc: setup the project
+        silent: true
+        cmds:
+        - echo "setting up editor config"
+        - task: init:editorconfig
+        - echo "setting up typo check"
+        - echo "setting up gitattributes"
+        - echo "setting up githooks"
