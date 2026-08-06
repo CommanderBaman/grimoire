@@ -9,6 +9,7 @@ tasks:
     init:editorconfig:
         desc: setup editorconfig
         silent: true
+        internal: true
         preconditions:
         # either default present or already present in repo
         - sh: "[ -f {{.CONFIG_DIR}}/.editorconfig -o -f .editorconfig ]"
@@ -21,6 +22,7 @@ tasks:
     init:gitattributes:
         desc: setup gitattributes
         silent: true
+        internal: true
         preconditions:
         # either default present or already present in repo
         - sh: "[ -f {{.CONFIG_DIR}}/.gitattributes -o -f .gitattributes ]"
@@ -33,6 +35,7 @@ tasks:
     init:typos:
         desc: setup typo check
         silent: true
+        internal: true
         preconditions:
         # either default present or already present in repo
         - sh: "[ -f {{.CONFIG_DIR}}/_typos.toml -o -f _typos.toml -o -f .typos.toml ]"

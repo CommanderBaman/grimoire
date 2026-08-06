@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+includes:
+    variables:
+        taskfile: ./variables.yaml
+        internal: true
+vars:
+    FD_YAML_EXEC: '{{.FD_FILES}} --extension yaml --extension yml --exec-batch'
+tasks:
+    ensure:yamlfmt:
+        desc: check if yamlfmt is present
+        internal: true
+        preconditions:
+        - sh: yamlfmt -version
+          msg: yamlfmt must be installed to format the project
+    format:
+        desc: format all yaml files present in folder
+        deps:
+        - task: variables:ensure:fd
+        - task: ensure:yamlfmt
+        cmds:
+        - '{{.FD_YAML_EXEC}} yamlfmt'
+    format:files:
+        desc: format all yaml files
+        requires:
+            vars: [FILES]
+        deps:
+        - task: ensure:yamlfmt
+        cmds:
+        - yamlfmt {{.FILES}}
+    format:check:
+        desc: check if all yaml files are formatted correctly
+        deps:
+        - task: variables:ensure:fd
+        - task: ensure:yamlfmt
+        cmds:
+        - '{{.FD_YAML_EXEC}} yamlfmt -lint'
+    format:check:files:
+        desc: check if given files are formatted correctly
+        requires:
+            vars: [FILES]
+        deps:
+        - task: ensure:yamlfmt
+        cmds:
+        - yamlfmt -lint {{.FILES}}
+    lint:
+        desc: lint all yaml files
+        cmds:
+        - task: format:check
+    lint:files:
+        desc: lint given yaml files
+        requires:
+            vars: [FILES]
+        cmds:
+        - task: format:check:files

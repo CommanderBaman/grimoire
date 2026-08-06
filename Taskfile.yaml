@@ -2,8 +2,32 @@
 version: "3"
 includes:
     common:
-        taskfile: ./taskfiles/common/base.yaml
+        taskfile: ./taskfiles/base.yaml
         flatten: true
         vars:
             GITHOOKS_DIR: githooks
             GRIMOIRE_DIR: .
+    yaml:
+        taskfile: ./taskfiles/yamlfmt.yaml
+        internal: true
+        vars:
+            GRIMOIRE_DIR: .
+tasks:
+    format:
+        aliases:
+        - fmt
+        cmds:
+        - task: yaml:format
+    format:files:
+        requires:
+            vars: [FILES]
+        cmds:
+        - task: yaml:format:files
+    lint:
+        cmds:
+        - task: yaml:lint
+    lint:files:
+        requires:
+            vars: [FILES]
+        cmds:
+        - task: yaml:lint:files
