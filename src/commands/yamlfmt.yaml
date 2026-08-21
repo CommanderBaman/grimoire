@@ -6,9 +6,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-vars:
-    FD_YAML_EXEC: '{{.FD_FILES}} --extension yaml --extension yml --exec-batch'
-    YAMLFMT: 'yamlfmt'
 tasks:
     ensure:
         desc: check if yamlfmt is present and setup
@@ -16,8 +13,6 @@ tasks:
         preconditions:
         - sh: yamlfmt -version
           msg: yamlfmt must be installed to format the project
-        - sh: test -f {{.YAMLFMT_CONFIG}}
-          msg: yamlfmt config must be present
     format:
         desc: format all yaml files present in folder
         deps:
@@ -25,7 +20,7 @@ tasks:
         cmds:
         - task: fd:exec
           vars:
-            COMMAND: '{{.YAMLFMT}}'
+            COMMAND: yamlfmt
             EXTENSIONS:
             - yaml
             - yml
@@ -44,7 +39,7 @@ tasks:
         cmds:
         - task: fd:exec
           vars:
-            COMMAND: '{{.YAMLFMT}} -lint'
+            COMMAND: yamlfmt -lint
             EXTENSIONS:
             - yaml
             - yml
