@@ -15,12 +15,12 @@ tasks:
         preconditions:
         - sh: fd -V
           msg: fd must be installed to find files
-        cmds:
-        - echo '{{.GRIMOIRE_DIR}}'
-    exec:extension:
+    exec:
         desc: run given command on files with extension
         internal: true
+        deps:
+        - task: ensure
         requires:
             vars: [COMMAND, EXTENSIONS]
         cmds:
-        - "{{.FD_FILES}} {{range .EXTENSIONS}}--extension {{.}} {{end}} --exec-batch {{.COMMAND}}"
+        - '{{.FD_FILES}} {{range .EXTENSIONS}}--extension {{.}} {{end}} --exec-batch {{.COMMAND}}'

@@ -18,11 +18,14 @@ tasks:
     format:
         desc: format all yaml files present in folder
         deps:
-        - task: fd:ensure
         - task: ensure
         cmds:
-        - echo '{{.GRIMOIRE_DIR}}'
-        - '{{.FD_YAML_EXEC}} yamlfmt'
+        - task: fd:exec
+          vars:
+            COMMAND: yamlfmt
+            EXTENSIONS:
+            - yaml
+            - yml
     format:files:
         desc: format all yaml files
         requires:
@@ -34,10 +37,14 @@ tasks:
     format:check:
         desc: check formatting of all yaml files
         deps:
-        - task: fd:ensure
         - task: ensure
         cmds:
-        - '{{.FD_YAML_EXEC}} yamlfmt -lint'
+        - task: fd:exec
+          vars:
+            COMMAND: yamlfmt -lint
+            EXTENSIONS:
+            - yaml
+            - yml
     format:check:files:
         desc: check formatting of given yaml files
         requires:

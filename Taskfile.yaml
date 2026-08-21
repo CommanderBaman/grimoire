@@ -11,7 +11,7 @@ includes:
         taskfile: ./src/commands/yamlfmt.yaml
         internal: true
         vars:
-            GRIMOIRE_DIR: jump
+            GRIMOIRE_DIR: .
 tasks:
     format:
         aliases:
