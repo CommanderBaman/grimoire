@@ -1,17 +1,17 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 includes:
-    common:
-        taskfile: ./taskfiles/base.yaml
+    init:
+        taskfile: ./src/hooks/init.yaml
         flatten: true
         vars:
             GITHOOKS_DIR: githooks
             GRIMOIRE_DIR: .
     yaml:
-        taskfile: ./taskfiles/yamlfmt.yaml
+        taskfile: ./src/commands/yamlfmt.yaml
         internal: true
         vars:
-            GRIMOIRE_DIR: .
+            GRIMOIRE_DIR: jump
 tasks:
     format:
         aliases:
