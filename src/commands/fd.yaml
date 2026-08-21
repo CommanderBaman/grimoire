@@ -16,7 +16,8 @@ tasks:
         - sh: fd -V
           msg: fd must be installed to find files
     exec:
-        desc: run given command on files with extension
+        desc: run given command on files with extension in working directory
+        dir: '{{.USER_WORKING_DIR}}'
         internal: true
         deps:
         - task: ensure
