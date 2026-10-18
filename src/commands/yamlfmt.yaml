@@ -6,7 +6,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-silent: true
 tasks:
     ensure:
         desc: check if yamlfmt is present and setup

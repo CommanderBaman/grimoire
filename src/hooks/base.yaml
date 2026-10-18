@@ -16,7 +16,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-silent: true
 tasks:
     init:
         desc: initialize the project

@@ -5,10 +5,10 @@ vars:
     # dependents
     CONFIG_DIR: '{{.GRIMOIRE_DIR}}/config'
     GITHOOK_DIR: '{{.GRIMOIRE_DIR}}/githooks'
-silent: true
 tasks:
     print:
         desc: print all variables
+        silent: true
         cmds:
         - echo 'GRIMOIRE_DIR={{.GRIMOIRE_DIR}}'
         - echo 'CONFIG_DIR={{.CONFIG_DIR}}'

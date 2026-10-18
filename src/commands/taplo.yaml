@@ -6,7 +6,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-silent: true
 env:
     RUST_LOG: ERROR
 vars:

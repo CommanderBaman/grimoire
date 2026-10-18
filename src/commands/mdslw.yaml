@@ -6,7 +6,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-silent: true
 vars:
     MDSLW_COMMAND: 'mdslw'
     MDSLW_FORMAT_COMMAND: '{{.MDSLW_COMMAND}}'

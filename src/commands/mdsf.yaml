@@ -6,7 +6,6 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
-silent: true
 vars:
     MDSF_COMMAND: 'mdsf --log-level error'
     MDSF_FORMAT_COMMAND: '{{.MDSF_COMMAND}} format'
