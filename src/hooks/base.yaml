@@ -19,7 +19,8 @@ includes:
 silent: true
 tasks:
     init:
-        desc: setup the project
+        desc: initialize the project
+        summary: initialize things common to all projects
         cmds:
         - echo "setting up editor config"
         - task: editorconfig-checker:init:config
@@ -53,3 +54,12 @@ tasks:
         cmds:
         - task: check:precommit
         - task: check:prepush
+    fix:precommit:
+        internal: true
+        desc: try the best to fix things to pass precommit checks
+        cmds:
+        - task: format
+    fix:
+        desc: try fixing problems found by checks
+        cmds:
+        - task: fix:precommit
