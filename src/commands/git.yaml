@@ -33,8 +33,8 @@ tasks:
         deps:
         - task: ensure
         requires:
-            vars: [GITHOOKS_DIR]
+            vars: [GITHOOK_DIR]
         cmds:
-        - chmod +x {{.GITHOOKS_DIR}}/*
-        - git config core.hooksPath {{.GITHOOKS_DIR}}
-        - echo "Git hooks configured to use '{{.GITHOOKS_DIR}}' folder"
+        - chmod +x {{.GITHOOK_DIR}}/*
+        - git config core.hooksPath {{.GITHOOK_DIR}}
+        - echo "Git hooks configured to use '{{.GITHOOK_DIR}}' folder"
