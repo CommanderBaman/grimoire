@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 includes:
-    init:
-        taskfile: ./src/hooks/init.yaml
+    base:
+        taskfile: ./src/hooks/base.yaml
         flatten: true
         vars:
             GITHOOKS_DIR: githooks
@@ -12,12 +12,16 @@ includes:
         internal: true
         vars:
             GRIMOIRE_DIR: .
+silent: true
 tasks:
     format:
         aliases:
         - fmt
         cmds:
         - task: yaml:format
+    format:check:
+        cmds:
+        - task: yaml:format:check
     format:files:
         requires:
             vars: [FILES]
@@ -31,3 +35,6 @@ tasks:
             vars: [FILES]
         cmds:
         - task: yaml:lint:files
+    test:
+        cmds:
+        - echo "no tests for this repository defined till now"

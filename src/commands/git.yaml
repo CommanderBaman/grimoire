@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+includes:
+    variables:
+        taskfile: ../common/variables.yaml
+        internal: true
+        vars:
+            GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
+silent: true
+tasks:
+    init:attributes:
+        desc: setup config for git attributes by copying the default if not present
+        dir: '{{.USER_WORKING_DIR}}'
+        internal: true
+        # either default present or already present in repo
+        preconditions:
+        - sh: "[ -f {{.CONFIG_DIR}}/.gitattributes -o -f .gitattributes ]"
+          msg: default attributes config must be present
+        # successful if git attributes present at root
+        status:
+        - "[ -f .gitattributes ]"
+        cmds:
+        - cp {{.CONFIG_DIR}}/.gitattributes .gitattributes
