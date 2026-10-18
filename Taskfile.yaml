@@ -5,7 +5,6 @@ includes:
         taskfile: ./src/hooks/base.yaml
         flatten: true
         vars:
-            GITHOOKS_DIR: githooks
             GRIMOIRE_DIR: .
     yaml:
         taskfile: ./src/commands/yamlfmt.yaml

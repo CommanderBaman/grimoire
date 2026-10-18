@@ -29,3 +29,22 @@ git subtree add --prefix .grimoire git@github.com:CommanderBaman/grimoire.git ma
 ```bash
 rm -rf .grimoire/samples
 ```
+
+## Folder Structure
+
+All taskfiles are present in `src` folder
+
+1. commands
+
+   One taskfile for one command.
+   Ex, cargo is a command so it has one file
+
+2. common
+
+   Taskfiles that are very common like shared variables.
+   Internally common.
+
+3. hooks
+
+   Taskfiles that contain common configuration for projects.
+   Externally common.
