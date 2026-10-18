@@ -28,6 +28,7 @@ tasks:
         - echo "setting up gitattributes"
         - task: git:init:attributes
         - echo "setting up githooks"
+        - task: git:init:hooks
     check:precommit:
         aliases:
         - precommit

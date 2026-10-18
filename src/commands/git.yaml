@@ -8,6 +8,12 @@ includes:
             GRIMOIRE_DIR: '{{.GRIMOIRE_DIR}}'
 silent: true
 tasks:
+    ensure:
+        desc: check if git is present
+        internal: true
+        preconditions:
+        - sh: git --version
+          msg: git must be installed to do git operations
     init:attributes:
         desc: setup config for git attributes by copying the default if not present
         dir: '{{.USER_WORKING_DIR}}'
@@ -21,3 +27,15 @@ tasks:
         - "[ -f .gitattributes ]"
         cmds:
         - cp {{.CONFIG_DIR}}/.gitattributes .gitattributes
+    init:hooks:
+        desc: setup prepush and precommit hooks and make them executable
+        dir: '{{.USER_WORKING_DIR}}'
+        internal: true
+        deps:
+        - task: ensure
+        requires:
+            vars: [GITHOOKS_DIR]
+        cmds:
+        - chmod +x {{.GITHOOKS_DIR}}/*
+        - git config core.hooksPath {{.GITHOOKS_DIR}}
+        - echo "Git hooks configured to use '{{.GITHOOKS_DIR}}' folder"
